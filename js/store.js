@@ -133,8 +133,8 @@ function createDefaultState() {
 
   return {
     settings: {
-      className: '5학년 2반 금융경제교실',
-      classCode: '502',
+      className: '4학년 용용반',
+      classCode: '401',
       currencyUnit: '미소',
       teacherPin: '0000',
       incomeTaxRate: 10, // %
@@ -190,9 +190,9 @@ function createDefaultState() {
       mode: 'AUTO',
       completionReward: 150,
       autoConfig: {
-        grade: '5',
+        grade: '4',
         subject: '수학',
-        unit: '약수와 배수',
+        unit: '큰 수',
         count: 3,
         updateTime: '08:30',
         lastGeneratedDate: now.toISOString().slice(0, 10),
@@ -200,9 +200,9 @@ function createDefaultState() {
       activeDate: now.toISOString().slice(0, 10),
       questions: CE.quizBank
         ? CE.quizBank.generateAutoQuestions({
-            grade: '5',
+            grade: '4',
             subject: '수학',
-            unit: '약수와 배수',
+            unit: '큰 수',
             count: 3,
           })
         : [],
