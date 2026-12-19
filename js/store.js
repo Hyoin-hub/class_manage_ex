@@ -5,7 +5,7 @@
 
 window.ClassEconomy = window.ClassEconomy || {};
 (function (CE) {
-const STORAGE_KEY = 'class_economy_v1';
+const STORAGE_KEY = 'class_economy_v2';
 
 function generateId(prefix = 'id') {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -27,6 +27,9 @@ function formatDateTime(isoString) {
 }
 
 function createDefaultState() {
+  if (CE.DEFAULT_STATE) {
+    return JSON.parse(JSON.stringify(CE.DEFAULT_STATE));
+  }
   const now = new Date();
   const daysAgo = (n) => new Date(now.getTime() - n * 86400000).toISOString();
 
