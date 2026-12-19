@@ -1761,7 +1761,7 @@ function renderTeacherView(container, ctx) {
       <div class="grid grid-2 mb-16">
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">🌅 아침활동 출제 설정</h3>
+            <h3 class="card-title">📐 일일수학 출제 설정</h3>
           </div>
           <div class="form-group" style="padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:12px;">
             <form id="quiz-reward-form" class="flex-row" style="align-items:flex-end;">
@@ -1816,7 +1816,7 @@ function renderTeacherView(container, ctx) {
                 <button class="btn btn-emerald" type="button" id="btn-gen-quiz-now">🔄 설정대로 지금 바로 새 문제 뽑기</button>
               </div>
               <p class="text-muted" style="font-size:12px; margin-bottom:0;">
-                매일 <strong>${cfg.updateTime}</strong> 이후 프로그램이 열리면 자동으로 오늘의 새 문제 세트가 업데이트됩니다. (마지막 갱신일: ${cfg.lastGeneratedDate || '-'})
+                매일 <strong>${cfg.updateTime}</strong> 이후 프로그램이 열리면 자동으로 오늘의 새 수학 문제 세트가 업데이트됩니다. (마지막 갱신일: ${cfg.lastGeneratedDate || '-'})
               </p>
             </form>
           `
@@ -1883,7 +1883,7 @@ function renderTeacherView(container, ctx) {
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">✅ 오늘 아침활동 완료 현황 (${todaySubs.length}명 완료)</h3>
+          <h3 class="card-title">✅ 오늘 일일수학 완료 현황 (${todaySubs.length}명 완료)</h3>
         </div>
         <div class="table-wrap">
           <table>
@@ -1891,7 +1891,7 @@ function renderTeacherView(container, ctx) {
             <tbody>
               ${
                 todaySubs.length === 0
-                  ? '<tr><td colspan="4" class="text-muted">아직 오늘 아침활동을 완료한 학생이 없습니다.</td></tr>'
+                  ? '<tr><td colspan="4" class="text-muted">아직 오늘 일일수학을 완료한 학생이 없습니다.</td></tr>'
                   : todaySubs
                       .map((sub) => {
                         const stu = state.students.find((s) => s.id === sub.studentId);
@@ -1970,7 +1970,7 @@ function renderTeacherView(container, ctx) {
         saveAutoForm(container.querySelector('#auto-quiz-form'));
         syncAutoMorningQuiz(state, true);
         saveState(state);
-        showToast('선택한 단원의 새 아침활동 문제를 생성했습니다!', 'success');
+        showToast('선택한 단원의 새 일일수학 문제를 생성했습니다!', 'success');
         rerender();
       };
     } else {
@@ -1991,7 +1991,7 @@ function renderTeacherView(container, ctx) {
           question: fd.get('question').trim(),
           options: opts,
           answer: ansIdx,
-          hint: customHint || `정답은 ${String(opts[ansIdx] || '').length}글자(또는 숫자)입니다.`,
+          hint: customHint || '문제를 다시 천천히 읽고, 식을 세우거나 보기 중 확실히 아닌 것부터 지워보세요.',
         });
         saveState(state);
         showToast('문제가 추가되었습니다.', 'success');
@@ -2063,8 +2063,8 @@ function renderTeacherView(container, ctx) {
           </div>
           <div class="toggle-row">
             <div>
-              <strong>아침활동</strong>
-              <div class="text-muted" style="font-size:12px;">아침활동 문제 풀이 및 완료 보상 지급</div>
+              <strong>일일수학</strong>
+              <div class="text-muted" style="font-size:12px;">매일 수학 문제 풀이 및 완료 보상 지급</div>
             </div>
             <label class="switch">
               <input type="checkbox" class="feat-toggle" data-key="morningQuiz" ${f.morningQuiz !== false ? 'checked' : ''} />

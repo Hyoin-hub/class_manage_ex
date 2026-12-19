@@ -171,14 +171,14 @@ function renderApp() {
     { id: 'roles', label: '💼 학생·1인 1역·월급' },
     { id: 'tax', label: '🏛️ 세금·국고·예금' },
     { id: 'store', label: '🛒 용용장터·경매·주식' },
-    ...(f.morningQuiz !== false ? [{ id: 'quiz', label: '🌅 아침활동' }] : []),
+    ...(f.morningQuiz !== false ? [{ id: 'quiz', label: '📐 일일수학' }] : []),
     ...(f.reports !== false ? [{ id: 'reports', label: '📑 경제 리포트' }] : []),
     { id: 'settings', label: '⚙️ 학급 설정' },
   ];
 
   const studentNav = [
     { id: 'wallet', label: '👛 내 지갑 (홈)' },
-    ...(f.morningQuiz !== false ? [{ id: 'quiz', label: '🌅 아침활동' }] : []),
+    ...(f.morningQuiz !== false ? [{ id: 'quiz', label: '📐 일일수학' }] : []),
     ...(f.store !== false ? [{ id: 'store', label: '🛒 용용장터·쿠폰' }] : []),
     ...(f.auction !== false ? [{ id: 'auction', label: '🔨 학급 경매' }] : []),
     ...(f.savings || f.stocks ? [{ id: 'finance', label: '📈 예금·주식투자' }] : []),

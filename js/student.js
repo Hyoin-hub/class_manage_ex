@@ -756,7 +756,7 @@ function renderStudentView(container, ctx) {
       container.innerHTML = `
         <div class="card">
           <div class="card-header">
-            <h3 class="card-title">🌅 오늘의 아침활동 (${today})</h3>
+            <h3 class="card-title">📐 오늘의 일일수학 (${today})</h3>
             <span class="badge badge-emerald">모두 완료</span>
           </div>
           <p style="font-size:15px;">
@@ -764,7 +764,7 @@ function renderStudentView(container, ctx) {
             완료 보상 <strong class="text-emerald">+${formatCurrency(alreadyDone.earned, unit)}</strong>를 받았습니다!
           </p>
           <p class="text-muted" style="font-size:13px; margin-bottom:0;">
-            내일 아침활동 시간에 새로운 문제로 다시 만나요!
+            내일 일일수학 시간에 새로운 문제로 다시 만나요!
           </p>
         </div>
       `;
@@ -783,14 +783,14 @@ function renderStudentView(container, ctx) {
       <div class="card">
         <div class="card-header">
           <div>
-            <h3 class="card-title">🌅 오늘의 아침활동 (${today})</h3>
-            <div class="text-muted" style="font-size:12px;">모든 문제를 맞히면 완료 보상 <strong>${formatCurrency(completionReward, unit)}</strong>이 지급됩니다. (틀리면 다시 도전 가능 · 3번 실패 시 힌트 제공)</div>
+            <h3 class="card-title">📐 오늘의 일일수학 (${today})</h3>
+            <div class="text-muted" style="font-size:12px;">모든 문제를 맞히면 완료 보상 <strong>${formatCurrency(completionReward, unit)}</strong>이 지급됩니다. (틀리면 다시 도전 가능 · 3번 실패 시 풀이 힌트 제공)</div>
           </div>
           <span class="badge badge-indigo">진행 ${solvedCount} / ${mq.questions.length}</span>
         </div>
         ${
           mq.questions.length === 0
-            ? '<p class="text-muted">아직 오늘의 아침활동 문제가 등록되지 않았습니다.</p>'
+            ? '<p class="text-muted">아직 오늘의 일일수학 문제가 등록되지 않았습니다.</p>'
             : mq.questions
                 .map((q, idx) => {
                   const isSolved = Boolean(prog.solved[q.id]);
@@ -826,7 +826,7 @@ function renderStudentView(container, ctx) {
                             ${
                               showHint
                                 ? `<div style="padding:8px 12px; border-radius:8px; background:var(--amber-soft); color:var(--amber); font-size:12px; font-weight:600; margin-bottom:10px;">
-                                    💡 힌트: ${q.hint || `정답은 ${String(q.options[q.answer] || '').length}글자(또는 숫자)입니다.`}
+                                    💡 풀이 힌트: ${q.hint || '문제를 다시 천천히 읽고, 식을 세우거나 보기 중 확실히 아닌 것부터 지워보세요.'}
                                   </div>`
                                 : ''
                             }
@@ -857,7 +857,7 @@ function renderStudentView(container, ctx) {
               fromId: 'TREASURY',
               toId: student.id,
               amount: completionReward,
-              reason: `[아침활동 완료] ${mq.questions.length}문제 모두 해결`,
+              reason: `[일일수학 완료] ${mq.questions.length}문제 모두 해결`,
             });
             state.quizSubmissions.unshift({
               date: today,
